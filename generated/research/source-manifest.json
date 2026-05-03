@@ -1,0 +1,280 @@
+{
+  "schemaVersion": "0.1.0",
+  "generatedAt": "2026-05-03",
+  "stage": "research",
+  "project": "Wellington Crescent 3D walk-bike visualization",
+  "status": "source-lock draft",
+  "sources": [
+    {
+      "id": "COW-ENGAGE-CURRENT",
+      "title": "Wellington Crescent Walk Bike Project",
+      "publisher": "City of Winnipeg / Engage Winnipeg",
+      "url": "https://engage.winnipeg.ca/wellington-crescent-walk-bike-project",
+      "retrievedAt": "2026-05-03",
+      "type": "project_page",
+      "notes": "Primary current-state source. Page states March 26, 2026 Council direction, permanent-design timeline, speed-limit context, and document list."
+    },
+    {
+      "id": "COW-FAQ",
+      "title": "FAQs - Wellington Crescent Walk Bike Project",
+      "publisher": "City of Winnipeg / Engage Winnipeg",
+      "url": "https://engage.winnipeg.ca/wellington-crescent-walk-bike-project/widgets/212864/faqs",
+      "retrievedAt": "2026-05-03",
+      "type": "faq",
+      "notes": "Primary quick-answer source for temporary pilot scope, parking, protected vs painted segments, transit mixing zones, winter treatment, and west-of-Academy extent."
+    },
+    {
+      "id": "COW-DOCUMENTS",
+      "title": "Documents and maps - Wellington Crescent Walk Bike Project",
+      "publisher": "City of Winnipeg / Engage Winnipeg",
+      "url": "https://engage.winnipeg.ca/wellington-crescent-walk-bike-project/documents",
+      "retrievedAt": "2026-05-03",
+      "type": "document_index",
+      "notes": "Lists the downloadable public engagement report, appendices, preliminary design map, postcard, poster, and two sample rendering frames."
+    },
+    {
+      "id": "COW-NEWS-2025-11-06",
+      "title": "Wellington Crescent residents invited to review proposed temporary bike lane design",
+      "publisher": "City of Winnipeg",
+      "url": "https://www.winnipeg.ca/news/2025-11-06-wellington-crescent-residents-invited-review-proposed-temporary-bike-lane-design",
+      "retrievedAt": "2026-05-03",
+      "type": "news_release",
+      "notes": "Public-facing November 2025 release for the temporary bike lane design review and animated-video mention."
+    },
+    {
+      "id": "COW-PW-MINUTES-2025-07-03",
+      "title": "Minutes - Standing Policy Committee on Public Works - July 3, 2025",
+      "publisher": "City of Winnipeg",
+      "url": "https://clkapps.winnipeg.ca/DMIS/permalink.asp?id=M20250703%28RM%29PW-36.pdf",
+      "retrievedAt": "2026-05-03",
+      "type": "minutes_and_administrative_report",
+      "notes": "Official committee minutes and embedded administrative report for the Wellington Crescent bike lane pilot, including materials, cross-section context, lane reduction, parking, transit, turn restrictions, and maintenance notes."
+    },
+    {
+      "id": "GOOGLE-TS-STYLE",
+      "title": "Google TypeScript Style Guide",
+      "publisher": "Google",
+      "url": "https://google.github.io/styleguide/tsguide.html",
+      "retrievedAt": "2026-05-03",
+      "type": "engineering_standard",
+      "notes": "Applies if TypeScript is used for backend, tooling, shared data contracts, or generated application code."
+    }
+  ],
+  "facts": [
+    {
+      "id": "FACT-CURRENT-DIRECTION",
+      "claim": "As of the current City project page, March 26, 2026 Council direction asks the City to lower speed limits on specified Wellington/River/Stradbrook segments, create a permanent bike lane design for Wellington Crescent from Academy Road to Stradbrook Avenue, and explore a temporary alternate bike route off Wellington Crescent.",
+      "sourceIds": ["COW-ENGAGE-CURRENT"],
+      "certainty": "source_statement",
+      "useInApp": "Scenario/context label. Do not render permanent 2027 geometry unless later sourced."
+    },
+    {
+      "id": "FACT-PILOT-SCENARIO-CAVEAT",
+      "claim": "The temporary pilot concept should be visualized as a proposed interim/historical scenario unless a newer official source confirms it is active again.",
+      "sourceIds": ["COW-ENGAGE-CURRENT", "COW-FAQ", "COW-PW-MINUTES-2025-07-03"],
+      "certainty": "inference_from_source_timeline",
+      "useInApp": "Scenario copy and source/certainty overlay."
+    },
+    {
+      "id": "FACT-CORRIDOR-SCOPE",
+      "claim": "The temporary bike lane project materials describe Wellington Crescent between Academy Road / Maryland Bridge and Stradbrook Avenue.",
+      "sourceIds": ["COW-FAQ", "COW-PW-MINUTES-2025-07-03", "COW-NEWS-2025-11-06"],
+      "certainty": "source_statement",
+      "useInApp": "Route extent."
+    },
+    {
+      "id": "FACT-CORRIDOR-LENGTH",
+      "claim": "City materials describe the Academy Road to Stradbrook Avenue gap as approximately 1.2 km.",
+      "sourceIds": ["COW-ENGAGE-CURRENT", "COW-PW-MINUTES-2025-07-03"],
+      "certainty": "source_statement",
+      "useInApp": "Overview label; not an engineering scale lock."
+    },
+    {
+      "id": "FACT-NETWORK-GAP",
+      "claim": "The corridor fills a gap between the seasonal bike route west of Academy Road and protected bike lanes on River Avenue and Stradbrook Avenue.",
+      "sourceIds": ["COW-ENGAGE-CURRENT", "COW-FAQ", "COW-PW-MINUTES-2025-07-03"],
+      "certainty": "source_statement",
+      "useInApp": "Network context panel."
+    },
+    {
+      "id": "FACT-LANE-BASELINE",
+      "claim": "Wellington Crescent is two travel lanes west of Grosvenor Avenue and four travel lanes east of Grosvenor Avenue to Stradbrook Avenue.",
+      "sourceIds": ["COW-ENGAGE-CURRENT", "COW-PW-MINUTES-2025-07-03"],
+      "certainty": "source_statement",
+      "useInApp": "Baseline route model."
+    },
+    {
+      "id": "FACT-LANE-REALLOCATION",
+      "claim": "The proposed pilot reallocates the four-lane section east of Grosvenor Avenue to two vehicle lanes to provide room for temporary bike lanes.",
+      "sourceIds": ["COW-ENGAGE-CURRENT", "COW-PW-MINUTES-2025-07-03"],
+      "certainty": "source_statement",
+      "useInApp": "Before/after scenario geometry."
+    },
+    {
+      "id": "FACT-PILOT-MATERIALS",
+      "claim": "The pilot materials include painted lanes, polyposts, seasonal polyposts, adjustable pre-cast curbs, traffic calming curbs, Jersey barricades, signage, traffic paint, and artistic paint.",
+      "sourceIds": ["COW-PW-MINUTES-2025-07-03"],
+      "certainty": "source_statement",
+      "useInApp": "Material palette and element labels."
+    },
+    {
+      "id": "FACT-PROTECTED-VS-PAINTED",
+      "claim": "FAQ materials state Wellington Crescent is not wide enough for protected bike lanes west of Grosvenor except at Academy Road, while east of Grosvenor uses a mix of buffered and protected treatments because of driveways and entrances.",
+      "sourceIds": ["COW-FAQ"],
+      "certainty": "source_statement",
+      "useInApp": "Segment certainty and treatment explanation."
+    },
+    {
+      "id": "FACT-PARKING-REMOVAL",
+      "claim": "The proposed pilot requires removal of approximately 29 evening and weekend on-street parking spaces on the south side between Cockburn Street N and Wardlaw Avenue.",
+      "sourceIds": ["COW-ENGAGE-CURRENT", "COW-FAQ", "COW-PW-MINUTES-2025-07-03"],
+      "certainty": "source_statement",
+      "useInApp": "Parking context overlay."
+    },
+    {
+      "id": "FACT-TURN-RESTRICTIONS",
+      "claim": "Temporary design turn restrictions include westbound left turns from Wellington Crescent to Dorchester Avenue, northbound left turns from Dorchester Avenue onto Wellington Crescent, and westbound left turns from Gertrude Avenue to Wellington Crescent.",
+      "sourceIds": ["COW-ENGAGE-CURRENT", "COW-PW-MINUTES-2025-07-03"],
+      "certainty": "source_statement",
+      "useInApp": "Intersection annotations."
+    },
+    {
+      "id": "FACT-TRANSIT-MIXING",
+      "claim": "FAQ and report materials describe bus stops where buses block the painted bike lane while loading/unloading, creating mixing-zone behavior in the temporary design.",
+      "sourceIds": ["COW-FAQ", "COW-PW-MINUTES-2025-07-03"],
+      "certainty": "source_statement",
+      "useInApp": "Bus stop closeups and interaction notes."
+    },
+    {
+      "id": "FACT-WINTER-TREATMENT",
+      "claim": "FAQ materials say the bike lanes and temporary curbs would remain year-round, while plastic bollards would be removed in winter to make snow clearing easier.",
+      "sourceIds": ["COW-FAQ"],
+      "certainty": "source_statement",
+      "useInApp": "Seasonal material toggle if implemented."
+    },
+    {
+      "id": "FACT-WEST-OF-ACADEMY",
+      "claim": "FAQ materials say the bike lanes extend approximately 35 meters west of the Wellington Crescent and Academy Road intersection.",
+      "sourceIds": ["COW-FAQ"],
+      "certainty": "source_statement",
+      "useInApp": "Academy segment geometry note; approximate."
+    }
+  ],
+  "assets": [
+    {
+      "id": "ASSET-PRELIMINARY-DESIGN-MAP",
+      "label": "Preliminary design map",
+      "documentId": "160375",
+      "widgetId": "212866",
+      "documentEndpoint": "https://engage.winnipeg.ca/50315/widgets/212866/documents/160375",
+      "downloadEndpoint": "https://engage.winnipeg.ca/50315/widgets/212866/documents/160375/download",
+      "listedSize": "8.05 MB",
+      "fileType": "jpg",
+      "finalFilename": "MAP-Wellington Crescent temp lanes land drawing-FINAL.jpg",
+      "rightsStatus": "unresolved",
+      "usageGuidance": "Use as source reference until rights/attribution are confirmed. Do not copy into public app bundle without attribution decision."
+    },
+    {
+      "id": "ASSET-GERTRUDE-LOOKING-EAST",
+      "label": "Image - Wellington Cresent looking east of Gertrude",
+      "documentId": "160626",
+      "widgetId": "212866",
+      "documentEndpoint": "https://engage.winnipeg.ca/50315/widgets/212866/documents/160626",
+      "downloadEndpoint": "https://engage.winnipeg.ca/50315/widgets/212866/documents/160626/download",
+      "listedSize": "2.17 MB",
+      "fileType": "jpg",
+      "finalFilename": "Wellington_Crescent_BikeLane_Anim_2025-10-31_Frame02.jpg",
+      "rightsStatus": "unresolved",
+      "usageGuidance": "Use as source reference until rights/attribution are confirmed. Exact source label misspells Crescent as Cresent."
+    },
+    {
+      "id": "ASSET-ACADEMY-INTERSECTION",
+      "label": "Image - Intersection of Academy Road and Wellington Cresent",
+      "documentId": "160627",
+      "widgetId": "212866",
+      "documentEndpoint": "https://engage.winnipeg.ca/50315/widgets/212866/documents/160627",
+      "downloadEndpoint": "https://engage.winnipeg.ca/50315/widgets/212866/documents/160627/download",
+      "listedSize": "2.53 MB",
+      "fileType": "jpg",
+      "finalFilename": "Wellington_Crescent_BikeLane_Anim_2025-10-31_Frame01.jpg",
+      "rightsStatus": "unresolved",
+      "usageGuidance": "Use as source reference until rights/attribution are confirmed. Exact source label misspells Crescent as Cresent."
+    },
+    {
+      "id": "ASSET-PUBLIC-ENGAGEMENT-REPORT",
+      "label": "Public Engagement Report",
+      "documentId": "165356",
+      "widgetId": "212866",
+      "documentEndpoint": "https://engage.winnipeg.ca/50315/widgets/212866/documents/165356",
+      "downloadEndpoint": "https://engage.winnipeg.ca/50315/widgets/212866/documents/165356/download",
+      "listedSize": "313 KB",
+      "fileType": "pdf",
+      "finalFilename": "PER-PW-Wellington Crescent Walk Bike-FINAL.pdf",
+      "rightsStatus": "unresolved",
+      "usageGuidance": "Use for public engagement summary and survey context."
+    },
+    {
+      "id": "ASSET-PUBLIC-APPENDICES",
+      "label": "Public Engagement Report - Appendices",
+      "documentId": "165357",
+      "widgetId": "212866",
+      "documentEndpoint": "https://engage.winnipeg.ca/50315/widgets/212866/documents/165357",
+      "downloadEndpoint": "https://engage.winnipeg.ca/50315/widgets/212866/documents/165357/download",
+      "redirectedDocumentEndpoint": "https://engage.winnipeg.ca/50315/widgets/215952/documents/163416",
+      "redirectedDownloadEndpoint": "https://engage.winnipeg.ca/50315/widgets/215952/documents/163416/download",
+      "listedSize": null,
+      "fileType": "pdf",
+      "finalFilename": "APP-PUBLIC-Wellington.pdf",
+      "rightsStatus": "unresolved",
+      "usageGuidance": "Use for appendix context; original listing redirects to hidden document widget."
+    },
+    {
+      "id": "ASSET-STAKEHOLDER-APPENDICES",
+      "label": "Stakeholder - Appendices",
+      "documentId": "165358",
+      "widgetId": "212866",
+      "documentEndpoint": "https://engage.winnipeg.ca/50315/widgets/212866/documents/165358",
+      "downloadEndpoint": "https://engage.winnipeg.ca/50315/widgets/212866/documents/165358/download",
+      "redirectedDocumentEndpoint": "https://engage.winnipeg.ca/50315/widgets/215952/documents/163408",
+      "redirectedDownloadEndpoint": "https://engage.winnipeg.ca/50315/widgets/215952/documents/163408/download",
+      "listedSize": null,
+      "fileType": "pdf",
+      "finalFilename": "APP-STAKEHOLDER-Wellington.pdf",
+      "rightsStatus": "unresolved",
+      "usageGuidance": "Use for stakeholder appendix context; original listing redirects to hidden document widget."
+    },
+    {
+      "id": "ASSET-POSTCARD",
+      "label": "Postcard",
+      "documentId": "160486",
+      "widgetId": "212866",
+      "documentEndpoint": "https://engage.winnipeg.ca/50315/widgets/212866/documents/160486",
+      "downloadEndpoint": "https://engage.winnipeg.ca/50315/widgets/212866/documents/160486/download",
+      "listedSize": "1.59 MB",
+      "fileType": "pdf",
+      "finalFilename": "PC-PW-Wellington temp lanes-20251009-FINAL.pdf",
+      "rightsStatus": "unresolved",
+      "usageGuidance": "Use for public-facing labels and simplified project language."
+    },
+    {
+      "id": "ASSET-POSTER",
+      "label": "Poster",
+      "documentId": "160487",
+      "widgetId": "212866",
+      "documentEndpoint": "https://engage.winnipeg.ca/50315/widgets/212866/documents/160487",
+      "downloadEndpoint": "https://engage.winnipeg.ca/50315/widgets/212866/documents/160487/download",
+      "listedSize": "723 KB",
+      "fileType": "pdf",
+      "finalFilename": "POS-PW-Wellington_Temp_Lanes-12x18-FINAL.pdf",
+      "rightsStatus": "unresolved",
+      "usageGuidance": "Use for public-facing labels and simplified project language."
+    }
+  ],
+  "openQuestions": [
+    "Confirm City asset reuse and attribution requirements before bundling source images/maps in the public app.",
+    "Extract exact cross-section dimensions from the preliminary design map or Appendix A before claiming engineering-grade geometry.",
+    "Confirm whether any March or April 2026 formal decision explicitly cancelled the temporary pilot, or whether it is superseded by the current project page and media reporting.",
+    "Identify GIS centerline, curb, sidewalk, driveway, and transit stop datasets suitable for route-accurate 3D placement.",
+    "Find whether the November 2025 animated video is publicly accessible and usable as an additional visual reference."
+  ]
+}
