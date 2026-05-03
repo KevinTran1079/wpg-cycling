@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+*.sqlite3
+.DS_Store
+data/sample/*invalid_rows.json
