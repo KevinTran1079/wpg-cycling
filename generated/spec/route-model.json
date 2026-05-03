@@ -1,0 +1,422 @@
+{
+  "schemaVersion": "0.1.0",
+  "generatedAt": "2026-05-03",
+  "stage": "scene-spec",
+  "modelStatus": "schematic_scene_contract",
+  "sourceInputs": [
+    "generated/research/source-manifest.json",
+    "generated/research/research-notes.md",
+    "docs/problem-statement.md"
+  ],
+  "coordinateSystem": {
+    "type": "schematic_corridor",
+    "units": "display_meters",
+    "axes": {
+      "x": "west_to_east_route_station",
+      "y": "cross_section_left_to_right_from_westbound_view",
+      "z": "vertical"
+    },
+    "routeLengthApproxMeters": 1200,
+    "accuracy": "not_engineering_grade",
+    "notes": [
+      "The City source supports an approximate 1.2 km corridor length, but not exact node stations.",
+      "Node station values below are placeholders for a readable first 3D scene and must be replaced if GIS or design-map extraction is added."
+    ]
+  },
+  "certaintyLevels": {
+    "source_statement": "Directly supported by a cited source.",
+    "source_inferred": "Reasonable interpretation across cited source statements.",
+    "schematic_placeholder": "Needed for rendering but not source-derived; display as approximate.",
+    "unresolved": "Known gap that must not be presented as fact."
+  },
+  "scenarios": [
+    {
+      "id": "baseline",
+      "label": "Existing / baseline condition",
+      "description": "Existing corridor context for comparison: two vehicle lanes west of Grosvenor and four vehicle lanes east of Grosvenor, with no dedicated continuous bike lane through the gap.",
+      "status": "source_supported_context",
+      "factIds": ["FACT-LANE-BASELINE", "FACT-NETWORK-GAP"],
+      "renderMode": "full_geometry"
+    },
+    {
+      "id": "proposed_interim_pilot",
+      "label": "Proposed interim pilot concept",
+      "description": "Temporary pilot concept from 2025-2026 public materials, including one-way bike lanes, lane reallocation, quick-build separation, bus mixing zones, turn restrictions, and parking-removal context.",
+      "status": "historical_or_proposed_scenario",
+      "factIds": [
+        "FACT-PILOT-SCENARIO-CAVEAT",
+        "FACT-CORRIDOR-SCOPE",
+        "FACT-LANE-REALLOCATION",
+        "FACT-PILOT-MATERIALS",
+        "FACT-PROTECTED-VS-PAINTED",
+        "FACT-PARKING-REMOVAL",
+        "FACT-TURN-RESTRICTIONS",
+        "FACT-TRANSIT-MIXING",
+        "FACT-WINTER-TREATMENT",
+        "FACT-WEST-OF-ACADEMY"
+      ],
+      "renderMode": "full_geometry_with_uncertainty_labels"
+    },
+    {
+      "id": "current_council_direction",
+      "label": "Current Council direction context",
+      "description": "March 26, 2026 direction toward speed-limit changes, permanent 2027 bike lane design work, and temporary alternate-route exploration. No permanent geometry is sourced yet.",
+      "status": "current_context_only",
+      "factIds": ["FACT-CURRENT-DIRECTION"],
+      "renderMode": "context_overlay_only"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "academy_west_extension",
+      "label": "35 m west of Academy",
+      "station": -35,
+      "stationCertainty": "source_statement",
+      "sourceIds": ["COW-FAQ"],
+      "factIds": ["FACT-WEST-OF-ACADEMY"],
+      "renderHint": "Show as short connection to seasonal bike route."
+    },
+    {
+      "id": "academy",
+      "label": "Academy Road / Maryland Bridge",
+      "station": 0,
+      "stationCertainty": "schematic_placeholder",
+      "sourceIds": ["COW-FAQ", "COW-PW-MINUTES-2025-07-03"],
+      "renderHint": "Major intersection and west route anchor."
+    },
+    {
+      "id": "grosvenor",
+      "label": "Grosvenor Avenue",
+      "station": 430,
+      "stationCertainty": "schematic_placeholder",
+      "sourceIds": ["COW-ENGAGE-CURRENT", "COW-PW-MINUTES-2025-07-03"],
+      "renderHint": "Transition from two-lane baseline to four-lane baseline east of this point."
+    },
+    {
+      "id": "hugo",
+      "label": "Hugo Street N",
+      "station": 560,
+      "stationCertainty": "schematic_placeholder",
+      "sourceIds": ["COW-PW-MINUTES-2025-07-03"],
+      "renderHint": "Transit mixing-zone and left-turn-lane context."
+    },
+    {
+      "id": "cockburn",
+      "label": "Cockburn Street N",
+      "station": 680,
+      "stationCertainty": "schematic_placeholder",
+      "sourceIds": ["COW-ENGAGE-CURRENT", "COW-PW-MINUTES-2025-07-03"],
+      "renderHint": "Start of south-side evening/weekend parking-removal context."
+    },
+    {
+      "id": "wardlaw",
+      "label": "Wardlaw Avenue",
+      "station": 760,
+      "stationCertainty": "schematic_placeholder",
+      "sourceIds": ["COW-ENGAGE-CURRENT", "COW-PW-MINUTES-2025-07-03"],
+      "renderHint": "End of south-side evening/weekend parking-removal context."
+    },
+    {
+      "id": "dorchester",
+      "label": "Dorchester Avenue",
+      "station": 920,
+      "stationCertainty": "schematic_placeholder",
+      "sourceIds": ["COW-ENGAGE-CURRENT", "COW-PW-MINUTES-2025-07-03"],
+      "renderHint": "Turn-restriction and westbound bus mixing-zone context."
+    },
+    {
+      "id": "gertrude",
+      "label": "Gertrude Avenue",
+      "station": 1030,
+      "stationCertainty": "schematic_placeholder",
+      "sourceIds": ["COW-ENGAGE-CURRENT", "COW-PW-MINUTES-2025-07-03"],
+      "renderHint": "Turn-restriction context and source sample image location."
+    },
+    {
+      "id": "stradbrook",
+      "label": "Stradbrook Avenue",
+      "station": 1200,
+      "stationCertainty": "source_inferred",
+      "sourceIds": ["COW-ENGAGE-CURRENT", "COW-FAQ", "COW-PW-MINUTES-2025-07-03"],
+      "factIds": ["FACT-CORRIDOR-LENGTH"],
+      "renderHint": "East route anchor and connection to protected bike lanes."
+    }
+  ],
+  "segments": [
+    {
+      "id": "west_extension_to_academy",
+      "fromNodeId": "academy_west_extension",
+      "toNodeId": "academy",
+      "baseline": {
+        "vehicleLaneCount": null,
+        "bikeTreatment": "seasonal_route_context",
+        "certainty": "source_statement"
+      },
+      "proposedInterimPilot": {
+        "vehicleLaneCount": null,
+        "bikeTreatment": "short_bike_lane_extension",
+        "separation": ["paint", "intersection_protection_context"],
+        "certainty": "source_statement"
+      }
+    },
+    {
+      "id": "academy_to_grosvenor",
+      "fromNodeId": "academy",
+      "toNodeId": "grosvenor",
+      "baseline": {
+        "vehicleLaneCount": 2,
+        "bikeTreatment": "shared_road_gap",
+        "certainty": "source_statement"
+      },
+      "proposedInterimPilot": {
+        "vehicleLaneCount": 2,
+        "bikeTreatment": "one_way_painted_bike_lanes",
+        "separation": ["traffic_paint", "seasonal_polyposts", "academy_intersection_protection"],
+        "certainty": "source_statement"
+      }
+    },
+    {
+      "id": "grosvenor_to_hugo",
+      "fromNodeId": "grosvenor",
+      "toNodeId": "hugo",
+      "baseline": {
+        "vehicleLaneCount": 4,
+        "bikeTreatment": "shared_road_gap",
+        "certainty": "source_statement"
+      },
+      "proposedInterimPilot": {
+        "vehicleLaneCount": 2,
+        "bikeTreatment": "mixed_buffered_and_protected_bike_lanes",
+        "separation": ["traffic_paint", "polyposts", "adjustable_precast_curbs"],
+        "certainty": "source_statement"
+      }
+    },
+    {
+      "id": "hugo_to_cockburn",
+      "fromNodeId": "hugo",
+      "toNodeId": "cockburn",
+      "baseline": {
+        "vehicleLaneCount": 4,
+        "bikeTreatment": "shared_road_gap",
+        "certainty": "source_statement"
+      },
+      "proposedInterimPilot": {
+        "vehicleLaneCount": 2,
+        "bikeTreatment": "mixed_buffered_and_protected_bike_lanes_with_bus_mixing_context",
+        "separation": ["traffic_paint", "polyposts", "adjustable_precast_curbs"],
+        "certainty": "source_statement"
+      }
+    },
+    {
+      "id": "cockburn_to_wardlaw",
+      "fromNodeId": "cockburn",
+      "toNodeId": "wardlaw",
+      "baseline": {
+        "vehicleLaneCount": 4,
+        "bikeTreatment": "shared_road_gap",
+        "parkingContext": "south_side_evening_weekend_parking_present",
+        "certainty": "source_statement"
+      },
+      "proposedInterimPilot": {
+        "vehicleLaneCount": 2,
+        "bikeTreatment": "mixed_buffered_and_protected_bike_lanes",
+        "parkingContext": "about_29_evening_weekend_spaces_removed",
+        "separation": ["traffic_paint", "polyposts", "adjustable_precast_curbs"],
+        "certainty": "source_statement"
+      }
+    },
+    {
+      "id": "wardlaw_to_dorchester",
+      "fromNodeId": "wardlaw",
+      "toNodeId": "dorchester",
+      "baseline": {
+        "vehicleLaneCount": 4,
+        "bikeTreatment": "shared_road_gap",
+        "certainty": "source_statement"
+      },
+      "proposedInterimPilot": {
+        "vehicleLaneCount": 2,
+        "bikeTreatment": "mixed_buffered_and_protected_bike_lanes",
+        "separation": ["traffic_paint", "polyposts", "adjustable_precast_curbs", "traffic_calming_curbs_at_conflict_points"],
+        "certainty": "source_statement"
+      }
+    },
+    {
+      "id": "dorchester_to_gertrude",
+      "fromNodeId": "dorchester",
+      "toNodeId": "gertrude",
+      "baseline": {
+        "vehicleLaneCount": 4,
+        "bikeTreatment": "shared_road_gap",
+        "certainty": "source_statement"
+      },
+      "proposedInterimPilot": {
+        "vehicleLaneCount": 2,
+        "bikeTreatment": "mixed_buffered_and_protected_bike_lanes_with_turn_restrictions",
+        "separation": ["traffic_paint", "polyposts", "adjustable_precast_curbs", "traffic_calming_curbs_at_conflict_points"],
+        "certainty": "source_statement"
+      }
+    },
+    {
+      "id": "gertrude_to_stradbrook",
+      "fromNodeId": "gertrude",
+      "toNodeId": "stradbrook",
+      "baseline": {
+        "vehicleLaneCount": 4,
+        "bikeTreatment": "shared_road_gap",
+        "certainty": "source_statement"
+      },
+      "proposedInterimPilot": {
+        "vehicleLaneCount": 2,
+        "bikeTreatment": "mixed_buffered_and_protected_bike_lanes_to_network_connection",
+        "separation": ["traffic_paint", "polyposts", "adjustable_precast_curbs", "jersey_barricades_where_lanes_are_closed"],
+        "certainty": "source_statement"
+      }
+    }
+  ],
+  "infrastructureElements": [
+    {
+      "id": "painted_one_way_bike_lanes",
+      "scenarioId": "proposed_interim_pilot",
+      "elementType": "bike_lane",
+      "appliesToSegmentIds": ["west_extension_to_academy", "academy_to_grosvenor", "grosvenor_to_hugo", "hugo_to_cockburn", "cockburn_to_wardlaw", "wardlaw_to_dorchester", "dorchester_to_gertrude", "gertrude_to_stradbrook"],
+      "sourceIds": ["COW-PW-MINUTES-2025-07-03"],
+      "factIds": ["FACT-PILOT-MATERIALS"],
+      "certainty": "source_statement"
+    },
+    {
+      "id": "seasonal_polyposts",
+      "scenarioId": "proposed_interim_pilot",
+      "elementType": "flexible_bollard",
+      "appliesToSegmentIds": ["academy_to_grosvenor"],
+      "sourceIds": ["COW-PW-MINUTES-2025-07-03", "COW-FAQ"],
+      "factIds": ["FACT-PILOT-MATERIALS", "FACT-WINTER-TREATMENT"],
+      "certainty": "source_statement",
+      "seasonalBehavior": "removed_in_winter"
+    },
+    {
+      "id": "adjustable_precast_curbs",
+      "scenarioId": "proposed_interim_pilot",
+      "elementType": "temporary_curb",
+      "appliesToSegmentIds": ["grosvenor_to_hugo", "hugo_to_cockburn", "cockburn_to_wardlaw", "wardlaw_to_dorchester", "dorchester_to_gertrude", "gertrude_to_stradbrook"],
+      "sourceIds": ["COW-PW-MINUTES-2025-07-03", "COW-FAQ"],
+      "factIds": ["FACT-PILOT-MATERIALS", "FACT-PROTECTED-VS-PAINTED"],
+      "certainty": "source_statement"
+    },
+    {
+      "id": "traffic_calming_curbs",
+      "scenarioId": "proposed_interim_pilot",
+      "elementType": "yellow_temporary_curb",
+      "appliesToSegmentIds": ["wardlaw_to_dorchester", "dorchester_to_gertrude"],
+      "sourceIds": ["COW-PW-MINUTES-2025-07-03"],
+      "factIds": ["FACT-PILOT-MATERIALS"],
+      "certainty": "source_statement",
+      "placementCertainty": "schematic_placeholder"
+    },
+    {
+      "id": "artistic_jersey_barricades",
+      "scenarioId": "proposed_interim_pilot",
+      "elementType": "jersey_barricade",
+      "appliesToSegmentIds": ["gertrude_to_stradbrook"],
+      "sourceIds": ["COW-PW-MINUTES-2025-07-03"],
+      "factIds": ["FACT-PILOT-MATERIALS"],
+      "certainty": "source_statement",
+      "placementCertainty": "schematic_placeholder"
+    },
+    {
+      "id": "south_side_parking_removal",
+      "scenarioId": "proposed_interim_pilot",
+      "elementType": "parking_context",
+      "appliesToSegmentIds": ["cockburn_to_wardlaw"],
+      "sourceIds": ["COW-ENGAGE-CURRENT", "COW-FAQ", "COW-PW-MINUTES-2025-07-03"],
+      "factIds": ["FACT-PARKING-REMOVAL"],
+      "certainty": "source_statement"
+    },
+    {
+      "id": "turn_restrictions",
+      "scenarioId": "proposed_interim_pilot",
+      "elementType": "intersection_restriction",
+      "appliesToNodeIds": ["dorchester", "gertrude"],
+      "sourceIds": ["COW-ENGAGE-CURRENT", "COW-PW-MINUTES-2025-07-03"],
+      "factIds": ["FACT-TURN-RESTRICTIONS"],
+      "certainty": "source_statement",
+      "restrictions": [
+        "westbound_left_from_wellington_to_dorchester",
+        "northbound_left_from_dorchester_to_wellington",
+        "westbound_left_from_gertrude_to_wellington"
+      ]
+    },
+    {
+      "id": "bus_mixing_zones",
+      "scenarioId": "proposed_interim_pilot",
+      "elementType": "transit_mixing_zone",
+      "appliesToNodeIds": ["hugo", "dorchester", "stradbrook"],
+      "sourceIds": ["COW-FAQ", "COW-PW-MINUTES-2025-07-03"],
+      "factIds": ["FACT-TRANSIT-MIXING"],
+      "certainty": "source_statement",
+      "renderHint": "Show dashed bike lane markings and a stopped bus blocking the bike lane at representative closeup locations."
+    }
+  ],
+  "cameraPresets": [
+    {
+      "id": "overview",
+      "label": "Corridor overview",
+      "targetStation": 600,
+      "view": "oblique_overhead",
+      "scenarioDefault": "proposed_interim_pilot"
+    },
+    {
+      "id": "academy_closeup",
+      "label": "Academy / Maryland Bridge",
+      "targetNodeId": "academy",
+      "view": "street_level_oblique"
+    },
+    {
+      "id": "grosvenor_transition",
+      "label": "Grosvenor lane transition",
+      "targetNodeId": "grosvenor",
+      "view": "overhead_cross_section"
+    },
+    {
+      "id": "hugo_bus_zone",
+      "label": "Hugo bus mixing zone",
+      "targetNodeId": "hugo",
+      "view": "street_level_closeup"
+    },
+    {
+      "id": "cockburn_wardlaw_parking",
+      "label": "Cockburn to Wardlaw parking change",
+      "targetSegmentId": "cockburn_to_wardlaw",
+      "view": "oblique_overhead"
+    },
+    {
+      "id": "dorchester_restrictions",
+      "label": "Dorchester turn restrictions",
+      "targetNodeId": "dorchester",
+      "view": "intersection_oblique"
+    },
+    {
+      "id": "gertrude_sample_frame",
+      "label": "Gertrude proposed treatment",
+      "targetNodeId": "gertrude",
+      "view": "street_level_closeup"
+    },
+    {
+      "id": "stradbrook_connection",
+      "label": "Stradbrook connection",
+      "targetNodeId": "stradbrook",
+      "view": "network_connection"
+    }
+  ],
+  "interactionControls": [
+    "orbit_pan_zoom",
+    "route_flythrough",
+    "scenario_toggle",
+    "section_selector",
+    "material_visibility_toggle",
+    "source_certainty_overlay",
+    "before_after_comparison",
+    "seasonal_bollard_toggle",
+    "saved_camera_viewpoints"
+  ]
+}
