@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wellington Crescent 3D Viewer</title>
+  </head>
+  <body>
+    <div id="app">
+      <main class="viewer-shell" aria-label="Wellington Crescent 3D viewer">
+        <section class="canvas-region" aria-label="Interactive 3D scene">
+          <canvas id="scene-canvas"></canvas>
+          <div class="topbar" aria-label="View controls">
+            <div>
+              <p class="eyebrow">Wellington Crescent</p>
+              <h1>Walk-bike 3D viewer</h1>
+            </div>
+            <div class="scenario-control" role="group" aria-label="Scenario">
+              <button class="scenario-button" data-scenario="baseline" type="button">Baseline</button>
+              <button class="scenario-button" data-scenario="proposed_interim_pilot" type="button">Interim pilot</button>
+              <button class="scenario-button" data-scenario="current_council_direction" type="button">Current direction</button>
+            </div>
+          </div>
+          <div class="legend" aria-label="Certainty legend">
+            <span><i class="legend-sourced"></i>Sourced</span>
+            <span><i class="legend-approx"></i>Approximate</span>
+            <span><i class="legend-context"></i>Context</span>
+          </div>
+        </section>
+        <aside class="inspector" aria-label="Scene inspector">
+          <label class="field-label" for="section-select">Section</label>
+          <select id="section-select"></select>
+          <div class="toggle-group" aria-label="Display toggles">
+            <label><input id="source-toggle" type="checkbox" checked /> Sources</label>
+            <label><input id="materials-toggle" type="checkbox" checked /> Materials</label>
+            <label><input id="winter-toggle" type="checkbox" /> Winter</label>
+          </div>
+          <div class="inspector-section">
+            <p class="eyebrow">Selected</p>
+            <h2 id="selected-title">Corridor overview</h2>
+            <p id="selected-description"></p>
+          </div>
+          <div class="inspector-section">
+            <p class="eyebrow">Source IDs</p>
+            <ul id="source-list"></ul>
+          </div>
+          <div class="inspector-section">
+            <p class="eyebrow">Certainty</p>
+            <p id="certainty-copy"></p>
+          </div>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
